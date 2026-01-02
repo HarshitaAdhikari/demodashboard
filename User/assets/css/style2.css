@@ -1,0 +1,279 @@
+
+/* ================= BASIC FIX ================= */
+body{
+    overflow-x:hidden;
+    display:block!important;
+    opacity:1!important;
+    visibility:visible!important;
+}
+
+/* ================= HAMBURGER ================= */
+#custom-hamburger{
+    width:30px;
+    cursor:pointer;
+}
+#custom-hamburger span{
+    display:block;
+    height:3px;
+    background:#000;
+    margin:6px 0;
+}
+
+/* Hide hamburger on desktop */
+@media (min-width: 992px) {
+    #custom-hamburger {
+        display: none;
+    }
+}
+
+/* ================= SIDEBAR BASE ================= */
+.nk-sidebar{
+    transition:all .3s ease;
+    background:#fff;
+    
+}
+.nk-sidebar ul li a{
+    display:flex;
+    align-items:center;
+    padding:10px 15px;
+    color:#333;
+}
+.nk-sidebar ul li a:hover{
+    background:#f0f0f0;
+    text-decoration:none;
+}
+
+/* ================= DESKTOP ================= */
+@media (min-width: 992px){
+
+    .nk-sidebar{ width:248px;
+    
+        height: 130vh;
+    }
+
+    .content-body{
+        margin-left:270px;
+        transition:.3s;
+    }
+
+    body.menu-toggle .nk-sidebar{ width:80px; }
+
+    /* Hide text when collapsed */
+    body.menu-toggle .nk-sidebar ul li a .nav-text{
+        display: none;
+    }
+    body.menu-toggle .nk-sidebar ul li a{
+        justify-content: center;
+    }
+
+    body.menu-toggle .content-body{ margin-left:80px; }
+
+    /* Hover submenu for collapsed */
+    .nk-sidebar ul li.has-arrow:hover > ul{
+        position: absolute;
+        left: 80px; /* collapsed width */
+        top: 0;
+        display: block;
+        background: #fff;
+        min-width: 200px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        z-index: 9999;
+      
+    }
+    .nk-sidebar ul li.has-arrow > ul{
+        display: none;
+    }
+}
+
+/* ================= MOBILE / TABLET ================= */
+@media (max-width: 991px){
+
+    .nk-sidebar{
+        position:fixed;
+        top:70px;
+        left:-270px;
+        width:270px;
+        height:calc(100% - 70px);
+        background:#fff;
+        z-index:9999;
+    }
+
+    body.menu-open .nk-sidebar{ left:0; }
+
+    .content-body{ margin-left:0!important; }
+
+    .nk-sidebar ul li.has-arrow > ul{
+        position: relative;
+        left:0;
+        top:0;
+        min-width:100%;
+        box-shadow:none;
+        display:none;
+    }
+
+    .nk-sidebar ul li.has-arrow.mm-active > ul{
+        display:block;
+    }
+}
+
+/* ================= OVERLAY ================= */
+.sidebar-overlay{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,.4);
+    z-index:9998;
+    display:none;
+}
+body.menu-open .sidebar-overlay{ display:block; }
+
+/* ================= FOOTER ================= */
+.footer{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:12px;
+    color:#000;
+    z-index:999;
+    text-align:center;
+}
+.content-body{ padding-bottom:70px; }
+ @media( max-width: 425px){
+    .header{
+        margin-left: 3.1875rem;
+    }
+ }
+ @media( max-width: 767px){
+    .header{
+        margin-left: 3.1875rem;
+    }
+ }
+ @media( max-width: 1024px){
+     .nk-sidebar{
+height: 130vh;
+    }
+ }
+ /* Responsive User Icon */
+.user-img-responsive {
+    width: 40px;      /* default size for desktop */
+    height: 40px;
+    border-radius: 50%; /* make it circular */
+    object-fit: cover;   /* ensures image fits nicely */
+}
+
+/* Tablets */
+@media (max-width: 991px) {
+    .user-img-responsive {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .user-img-responsive {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+
+    /* ================== SIDEBAR OVERLAP FIX ================== */
+
+    /* Main wrapper fix */
+    .page-wrapper {
+        margin-left: 250px !important;
+        /* agar sidebar width different ho to yeh adjust karo */
+        width: calc(100% - 250px) !important;
+    }
+
+    /* Mobile sidebar */
+    @media (max-width: 991px) {
+        .page-wrapper {
+            margin-left: 0 !important;
+            width: 100% !important;
+        }
+    }
+
+    /* Content area */
+    .page-content {
+        padding: 20px;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* ================== TABLE FIX ================== */
+
+    .support-table {
+        width: 100% !important;
+        max-width: 100% !important;
+        table-layout: auto;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Prevent DataTable breaking layout */
+    .dataTables_wrapper {
+        width: 100% !important;
+    }
+
+    .dataTables_scrollBody {
+        overflow-x: auto !important;
+    }
+
+    /* Message wrap */
+    .support-table td {
+        word-break: break-word;
+        white-space: normal;
+    }
+
+    /* ================== MOBILE CARD VIEW ================== */
+    @media (max-width: 767px) {
+
+        .support-table thead {
+            display: none;
+        }
+
+        .support-table,
+        .support-table tbody,
+        .support-table tr,
+        .support-table td {
+            display: block;
+            width: 100%;
+        }
+
+        .support-table tr {
+            background: #fff;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .support-table td {
+            padding-left: 45%;
+            position: relative;
+            text-align: right;
+            border: none;
+            border-bottom: 1px solid #eee;
+        }
+
+        .support-table td:last-child {
+            border-bottom: none;
+        }
+
+        .support-table td::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 12px;
+            top: 10px;
+            font-weight: 600;
+            text-align: left;
+            color: #555;
+        }
+    }
+
